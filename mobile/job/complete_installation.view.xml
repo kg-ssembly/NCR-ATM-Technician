@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Installation">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+
+    <!-- Variables go here: -->
+    
+
+    <!-- Links go here: -->
+    <!-- Redirecting to review signal strength -->
+    <!-- <link name="signal" path="job/complete_signal" /> -->
+    <link name="signal" path="review_signal_strength"/>
+
+    <!-- Components go here: -->
+    <heading>Installation Details</heading>
+    <single-choice-radio label="Installation Type" bind="job.installation_type" required="true"/>
+    <info/>
+    <menu>
+        <button label="Continue" subtext="Save installation details and continue" icon="icons/completed.png" validate="true" on-press="goContinue"/>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+</view>

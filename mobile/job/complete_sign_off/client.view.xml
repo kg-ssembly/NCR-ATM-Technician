@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Sign Off">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+
+    <!-- Variables go here: -->
+    <var name="timer" type="datetime"/>
+	<var name="current_location" type="location"/>
+    <!-- Links go here: -->
+    <link name="home" path="main" type="dismiss"/>
+    
+
+    <!-- Components go here: -->
+    <heading>Client Sign Off</heading>
+    <info>Pass the device to the Customer to complete this section</info>
+    <info label="Merchant Name" value="{job.merchant_name}"/>
+    <single-choice-radio label="Please rate our Service" bind="job.feedback" required="true"/>
+    <info>Declaration</info>
+    <info>
+        I/we hereby declare that the cash in the Cash Cassette and any cash in the Reject Bin was removed from the ATM and stored securely during all service work and that the technician had no access to this cash for the duration of this service.
+    </info>
+    <info>All the work had been completed satisfactorily by Spark ATM Systems</info>
+    <info>All relevant owners/employees have been sufficiently trained in the correct operation of the ATM and understand the Saswitch reimbursement process, how to load cash, perform day closes, reconcile daily cash loaded and perform basic troubleshooting as explained in the Quick Reference Guide.</info>
+
+    <multiple-choice-checklist label="Please tick to accept the above declaration" bind="job.customer_confirmation" required="true"/>
+    <capture-signature bind="job.merchant_signature" label="Merchant Signature" required="false"/>
+    <info/>
+    <capture-coordinates bind="current_location" label="Current GPS Location" required="false"/>
+    <info>Please wait for a good GPS signal. The dot must be small, and the approximate local area visible</info>
+    <menu>
+        <button label="Complete" subtext="Sign off and complete job" icon="icons/signOff.png" validate="true" on-press="goContinue"/>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+</view>

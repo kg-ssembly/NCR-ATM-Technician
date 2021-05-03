@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Commence Work">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+    <var name="timer" type="datetime"/>
+    <!-- Variables go here: -->
+    <var name="current_location" type="location"/>
+    <var name="odometer_end" type="integer"/>
+
+    <!-- Links go here: -->
+    <link name="proceed" path="job/commence_cellpad">
+        <arg bind="job"/>
+        <arg bind="label"/>
+        <arg bind="subtext"/>
+    </link>
+    
+    <link name="signal" path="job/complete_signal">
+        <arg bind="job_type"/>
+    </link>
+    <link name="atm_removal" path="job/removal_cellpad">
+        <arg bind="job_type"/>
+    </link>
+    
+
+    <!-- Components go here: -->
+    <heading>Arrive and Commence with {job.job_type}</heading>
+    <capture-coordinates bind="current_location" label="Current GPS Location" required="false"/>
+    <info>Please wait for a good GPS signal. The dot must be small, and the approximate local area visible</info>
+    <info-table>
+        <row label="ATM Address: " value="{job.atm_address}"/>
+        <row label="Problem Description: " value="{job.problem_description}"/>
+    </info-table>
+    <info/>
+    <text-input label="Odometer Reading" bind="odometer_end" required="true"/>
+    <info/>
+    <menu>
+        <button label="Commence" subtext="Start Work" icon="icons/commence.png" validate="true" on-press="goContinue"/>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+</view>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Overview">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+    
+
+    <!-- Variables go here: -->
+    <var name="consumables" type="query:consumable"/>
+    
+
+    <!-- Links go here: -->
+    <link name="service" path="job/complete_sign_off/service"/>
+	<link name="installation" path="job/complete_sign_off/installation"/>
+    <link name="photos" path="job/complete_overview/photos"/>
+    
+    <!-- Components go here: -->
+    <heading>Job Overview</heading>
+    <info-table>
+        <row label="Site: " value="{job.site}"/>
+        <row label="Number: " value="{job.number}"/>
+        <row label="Type: " value="{job.job_type}"/>
+        <row label="Status: " value="{job.status}"/>
+        <row label="Date: " value="{job.date}"/>
+        <row label="Address: " value="{job.atm_address}"/>
+        <row label="Problem: " value="{job.problem_description}"/>
+        <row label="Work Details: " value="{job.work_details}"/>
+    </info-table>
+    <info/>
+    <menu>
+        <button label="Photos" subtext="View job photos" icon="icons/photos.png" validate="false" on-press="goPhotos"/>
+    </menu>
+    <info/>
+    <object-list label="Consumables Used" required="false" empty-message="No consumables used during this Job" query="consumables"/>
+    
+    <info/>
+    <menu>
+        <button label="Sign Off" icon="icons/signOff.png" validate="true" on-press="goContinue"/>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+
+</view>

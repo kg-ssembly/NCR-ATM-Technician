@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Sign Off">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+   
+    <!-- Variables go here: -->
+    
+
+    <!-- Links go here: -->
+    <link name="signOff" path="job/complete_sign_off/client"/>
+
+    <link name="checkList" path="checkList"/>
+    <!-- Components go here: -->
+    <heading>Technician Sign Off</heading>
+    <single-choice-radio label="All items on service check list completed - SAS019" bind="job.service_checklist" required="true"/>
+    <capture-signature bind="job.technician_signature" label="Technician Signature" required="true"/>
+    <info/>
+    <menu>
+        <button label="Continue" icon="icons/signOff.png" validate="true" on-press="goContinue"/>
+       <button label="Check List" icon="icons/outbox.png" validate="true" on-press="checkList"/>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+    
+
+</view>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Dispatch to Site">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+    <param name="trigger" type="integer"/>
+    <var name="timer" type="datetime"/>
+
+    <!-- Variables go here: -->
+    <var name="current_location" type="location"/>
+    <var name="odometer_start" type="integer"/>
+
+    <!-- Links go here: -->
+    <link name="home" path="main" type="dismiss"/>
+    <link name="jobContinue" path="job/continue"/>
+
+    <!-- Components go here: -->
+    <heading>Dispatch to {job.site}</heading>
+    <capture-coordinates bind="current_location" label="Current GPS Location" required="false"/>
+    <info>Please wait for a good GPS signal. The dot must be small, and the approximate local area visible</info>
+    <info-table>
+        <row label="ATM Address: " value="{job.atm_address}"/>
+    </info-table>
+    <info/>
+    <!--textinput label="Odometer Reading" bind="odometer_start" required="true" /-->
+    <text-input label="Odometer Reading" bind="job.odometer_start" required="true"/>
+    <info/>
+    <menu>
+        <button label="Dispatch" subtext="Leave for Site" icon="icons/dispatch.png" validate="true" on-press="goContinue"/>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+</view>

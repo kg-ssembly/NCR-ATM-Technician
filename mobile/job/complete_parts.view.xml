@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Parts Used">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+    
+
+    <!-- Variables go here: -->
+    <var name="parts" type="query:part"/>
+    
+
+    <!-- Links go here: -->
+    <link name="goPart" path="job/complete_parts/edit" ondismiss="refreshPartsList"/>
+   <!-- Redirecting to review signal strength
+     <link name="signal" path="job/complete_signal" /> -->
+    <link name="signal" path="review_signal_strength"/>
+    <link name="signage" path="job/complete_signage"/>
+
+    <!-- Components go here: -->
+    <heading>Parts Used during this Job</heading>
+    <object-list label="Select a part to edit or remove" empty-message="No parts have been added yet" query="parts">
+        <action on-press="editPart"/>
+    </object-list>
+    <info/>
+    <menu>
+        <button label="Add New" subtext="Add new part to Job" icon="icons/newPart.png" on-press="addNewPart"/>
+        <button label="Continue" subtext="Save parts and continue Job" icon="icons/continue.png" validate="true" on-press="goContinue"/>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+
+</view>

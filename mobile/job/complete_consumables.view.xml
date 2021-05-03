@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Consumables">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+    
+
+    <!-- Variables go here: -->
+    <var name="consumables" type="query:consumable"/>
+    
+
+    <!-- Links go here: -->
+    <link name="goConsumable" path="job/complete_consumables/edit" ondismiss="refreshConsumablesList"/>
+    <link name="overviewCallOut" path="job/complete_overview/call_out"/>
+    <link name="overviewInstallation" path="job/complete_overview/installation"/>
+    <link name="overviewSignage" path="job/complete_overview/signage"/>
+    <link name="overviewGeneral" path="job/complete_overview/general"/>
+
+    <!-- Components go here: -->
+    <heading>Consumables Used during Job</heading>
+    <object-list label="Select a consumable to edit or remove" empty-message="No consumables have been added yet" query="consumables">
+        <action on-press="editConsumable"/>
+    </object-list>
+    <info/>
+    <menu>
+        <button label="Add New" subtext="Add new consumable to Job" icon="icons/newConsumable.png" on-press="addNewConsumable"/>
+        <button label="Continue" subtext="Save consumables and continue Job" icon="icons/continue.png" validate="true" on-press="goContinue"/>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+
+</view>

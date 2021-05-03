@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Check List">
+    <!-- Parameters go here: -->
+    
+    <param name="job" type="job"/>
+
+    <!-- Variables go here: -->
+    
+
+    <!-- Links go here: -->
+    <link name="signOff" path="job/complete_sign_off/client"/>
+
+    <!-- Components go here: -->
+    <multiple-choice-checklist label="Sassa Sticker" bind="job.signoff_checkList" required="true"/>     
+
+    <menu>
+        <button label="Continue" icon="icons/signOff.png" validate="true" on-press="goContinue"/>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+</view>

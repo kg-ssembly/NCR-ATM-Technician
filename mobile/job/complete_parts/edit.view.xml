@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Part Details">
+    <!-- Parameters go here: -->
+    <param name="part" type="part"/>
+    
+    <var name="stock_items" type="query:stock_item_catalogue"/>
+    <var name="selected_item" type="stock_item_catalogue"/>
+
+    <!-- Variables go here: -->
+    
+
+    <!-- Links go here: -->
+    
+
+    <!-- Components go here: -->
+    <heading>Part Details: {part.name}</heading>
+   <!-- <textinput label="Description" bind="part.name" required="true" />-->
+    <object-dropdown bind="selected_item" label="Parts" required="true" query="stock_items"/>
+    
+    <info>Old Serial Number - Scan barcode or enter manually</info>
+    <scan-barcode bind="part.serial_old" label="Old Serial Number" required="false"/>
+    <text-input label="Old Serial Number" bind="part.serial_old" required="false"/>
+    <info>New Serial Number - Scan barcode or enter manually</info>
+    <scan-barcode bind="part.serial_new" label="New Serial Number" required="false"/>
+    <text-input label="New Serial Number" bind="part.serial_new" required="false"/>
+    <menu>
+        <button label="Save Part" subtext="Save part details" icon="icons/save.png" validate="true" on-press="savePart"/>
+        <button label="Delete Part" subtext="Remove part from job" icon="icons/delete.png" validate="false" on-press="deletePart"/>
+    </menu>
+</view>

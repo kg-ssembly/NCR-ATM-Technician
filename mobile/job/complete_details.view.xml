@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Work Details">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+    
+
+    <!-- Variables go here: -->
+    
+
+    <!-- Links go here: -->
+    <link name="parts" path="job/complete_parts"/>
+    <link name="consumables" path="job/complete_consumables"/>
+    <link name="installation" path="job/complete_installation"/>
+    <!--link name="photos" path="job/complete_photos" /--><!--Signage Old-->
+    <!--link name="photos" path="job/complete_consumables" -->
+    <link name="photos" path="job/complete_signage">
+    	<arg bind="job"/>
+    </link>
+
+    <!-- Components go here: -->
+    <heading>Details of Work Done</heading>
+    <info-table>
+        <row label="Description of Problem" value="{job.problem_description}"/>
+    </info-table>
+    <info>Please provide a description of the work that was done in the space provided below</info>
+    <text-input label="Work Detals" bind="job.work_details" required="true"/>
+    <info/>
+    <menu>
+        <button label="Continue" subtext="Save details and continue" icon="icons/continue.png" validate="true" on-press="goContinue"/>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+
+</view>

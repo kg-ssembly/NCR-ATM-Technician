@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Signal Strength">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+    
+
+    <!-- Variables go here: -->
+    <var name="time" type="datetime"/>
+    <var name="signal" type="single-choice-integer">
+    		<option key="0"> - Please choose one - </option> 	<!-- 0 -->
+            <option key="1">0%</option> 						<!-- 1 -->
+            <option key="2">10%</option> 						<!-- 2 -->
+            <option key="3">20%</option> 						<!-- 3 -->
+            <option key="4">30%</option> 						<!-- 4 -->
+            <option key="5">40%</option> 						<!-- 5 -->
+            <option key="6">50%</option> 						<!-- 6 -->
+            <option key="7">60%</option> 						<!-- 7 -->
+            <option key="8">70%</option> 						<!-- 8 -->
+            <option key="9">80%</option> 						<!-- 9 -->
+            <option key="10">90%</option> 						<!-- 10 -->
+            <option key="11">100%</option> 						<!-- 11 -->
+    </var>
+
+    <!-- Links go here: -->
+   <!-- <link name="signage" path="job/complete_signage" />
+    <link name="photos" path="job/complete_photos" /> -->
+    
+    <link name="proceed" path="job/commence_cellpad">
+        <arg bind="job"/>
+        <arg bind="label"/>
+        <arg bind="subtext"/>
+    </link>
+    <link name="installation_pad" path="job/installation_cellpad">
+        <arg bind="job"/>
+        <arg bind="label"/>
+        <arg bind="subtext"/>
+    </link>
+    <!-- Components go here:>
+    <heading>Signal Readings</heading>
+    <info>Reading 1</info>
+    <datetime label="Time 1" bind="job.signal_time_1" required="true" />
+    <selectbox label="Strength 1" bind="job.signal_strength_1" type="dropdown" required="true" />
+    <info></info>
+    <info>Reading 2</info>
+    <datetime label="Time 2" bind="job.signal_time_2" required="true" />
+    <selectbox label="Strength 2" bind="job.signal_strength_2" type="dropdown" required="true" />
+    <info></info>
+    <info>Reading 3</info>
+    <datetime label="Time 3" bind="job.signal_time_3" required="true" />
+    <selectbox label="Strength 3" bind="job.signal_strength_3" type="dropdown" required="true" />
+    <info></info>
+   <<info>Reading 4</info>
+    <datetime label="Time 4" bind="job.signal_time_4" required="true" />
+    <selectbox label="Strength 4" bind="job.signal_strength_4" type="dropdown" required="true" />
+    <info></info>-->
+    <columns>
+        <column>
+            <datetime-input label="Time" bind="time" required="true"/>
+            <single-choice-dropdown label="Strength" bind="signal" required="true"/>
+            <menu>
+                <button label="Add Signal" icon="icons/save.png" on-press="saveSignal"/>
+            </menu>
+        </column>
+        <column>
+			<object-list label="Signal Readings" required="false" empty-message="No signal readings to display" query="job.signals"/>
+        </column>
+    </columns>
+    
+    <menu>
+        <button label="Continue" subtext="Save strength readings and continue" icon="icons/continue.png" validate="false" on-press="proceed"/>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+</view>

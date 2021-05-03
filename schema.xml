@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data-model>
+    <!-- Do not remove this - it is used to store information about your mobile users: -->
+    <model name="user" label="User">
+        <field name="name" label="Name" type="text:name"/>
+        <field name="surname" label="Surname" type="text:name"/>
+        <field name="phone" label="Phone Number" type="text:phone-number"/>
+        <field name="changed_current" label="Changed Current" type="single-choice-integer">
+            <option key="0">No</option>
+            <option key="1">Yes</option>
+        </field>
+        
+		<belongs-to model="job"/>
+        <has-many name="jobs" model="job"/>
+        <belongs-to name="current_job" model="job"/>
+        <has-many name="notifications" model="notification"/>
+        <has-many name="signage_options" model="signage_option"/>
+        <display>{name} {surname}</display>
+    </model>
+    
+    <model name="job" label="Job">
+        <field name="number" label="Event Number" type="text"/>
+        <field name="job_type" label="Call Out Type" type="single-choice-integer">
+            <option key="0">Call Out</option> 					<!-- 0 -->
+            <option key="1">Installation</option> 				<!-- 1 -->
+            <option key="2">Signage</option> 					<!-- 2 -->
+            <option key="3">Preventative Maintenance</option> 	<!-- 3 -->
+            <option key="4">Software Upgrade</option> 			<!-- 4 -->
+            <option key="5">Relocation</option> 				<!-- 5 -->
+            <option key="6">Removal</option> 					<!-- 6 -->
+            <option key="7">Training</option> 					<!-- 7 -->
+            <option key="8">Pager Delivery</option> 			<!-- 8 -->
+            <option key="9">Other</option> 						<!-- 9 -->
+            <option key="10">Damage Assessment</option> 			<!-- 10 -->
+        </field>
+        <field name="status" label="Status" type="single-choice-integer">
+            <option key="0">Pending</option> 					<!-- 0 -->
+            <option key="1">Rejected</option> 					<!-- 1 -->
+            <option key="2">Accepted</option> 					<!-- 2 -->
+            <option key="3">Work Commenced</option> 			<!-- 3 -->
+            <option key="4">Work Completed</option>			 	<!-- 4 -->
+        </field>
+        <field name="archived" label="Archived" type="single-choice-integer">
+            <option key="0">No</option>
+            <option key="1">Yes</option>
+        </field>
+        <field name="date" label="Date" type="date"/>
+        <!-- Asset Specifics -->
+        <field name="site" label="Site Name" type="text:name"/>
+        <field name="atm_id" label="ATM ID" type="text"/>
+        <field name="atm_address" label="ATM Address" type="text:paragraph"/>
+        <field name="atm_serial" label="ATM Serial" type="text"/>
+        <field name="atm_model" label="ATM Model" type="single-choice-integer">
+            <option key="0">X-7100</option> 					<!-- 0 -->
+            <option key="1">X-7100 XE</option> 					<!-- 1 -->
+            <option key="2">X-7402</option> 					<!-- 2 -->
+            <option key="3">X-7402 XE</option> 					<!-- 3 -->
+            <option key="4">X-7402R</option> 					<!-- 4 -->
+            <option key="5">X-7402R XE</option> 				<!-- 5 -->
+        </field>
+        <field name="atm_software_version" label="Software Version" type="text"/>
+        <!-- Cellpad Specifics -->
+        <field name="cellpad_serial" label="Cellpad Serial" type="text"/>
+        <field name="cellpad_signal_strength" label="Cellpad Signal Strength" type="single-choice-integer">
+            <option key="0"> - Please choose one - </option> 	<!-- 0 -->
+            <option key="1">0%</option> 						<!-- 1 -->
+            <option key="2">10%</option> 						<!-- 2 -->
+            <option key="3">20%</option> 						<!-- 3 -->
+            <option key="4">30%</option> 						<!-- 4 -->
+            <option key="5">40%</option> 						<!-- 5 -->
+            <option key="6">50%</option> 						<!-- 6 -->
+            <option key="7">60%</option> 						<!-- 7 -->
+            <option key="8">70%</option> 						<!-- 8 -->
+            <option key="9">80%</option> 						<!-- 9 -->
+            <option key="10">90%</option> 						<!-- 10 -->
+            <option key="11">100%</option> 						<!-- 11 -->
+        </field>
+        <field name="cellpad_primary_network" label="Cellpad Primary Network" type="single-choice-integer">
+            <option key="0">Vodacom</option> 					<!-- 0 -->
+            <option key="1">MTN</option> 						<!-- 1 -->
+            <option key="2">Other</option> 						<!-- 2 -->
+        </field>
+        <field name="cellpad_aerial" label="Cellpad Aerial" type="single-choice-integer">
+            <option key="0">Blade</option>
+            <option key="1">Omni</option>
+        </field>
+        <!--  -->
+        <!-- Job Specific Bits -->
+        <!--  -->
+        <!-- Details of Work -->
+        <field name="problem_description" label="Problem Description" type="text"/>
+        <field name="work_details" label="Details of Work Done" type="text:paragraph"/>
+        <field name="odometer_start" label="Odometer Start" type="integer" minValue="1"/>
+        <field name="odometer_end" label="Odometer End" type="integer" minValue="1"/>
+        <field name="created_at" label="Created At" type="datetime"/>
+        <field name="accepted_at" label="Accepted At" type="datetime"/>
+        <field name="rejected_at" label="Rejected At" type="datetime"/>
+        <field name="commenced_at" label="Commenced At" type="datetime"/>
+        <field name="completed_at" label="Completed At" type="datetime"/>
+        <!-- Billing Details -->
+        <field name="distance" label="Distance" type="text"/>
+        <field name="travel_time" label="Travel Time" type="text"/>
+        <field name="labour_time" label="Labour Time" type="text"/>
+        <field name="ttr" label="Total Time to Repair" type="text"/>
+        <!-- Location Details -->
+        <field name="accepted_location" label="Dispatched Location" type="location"/>
+        <field name="commenced_location" label="Commenced Location" type="location"/>
+        <field name="completed_location" label="Completed Location" type="location"/>
+        
+        <!-- Signal Strength -->
+        <field name="signal_time_1" label="Signal Time: 1" type="datetime"/>
+        <field name="signal_strength_1" label="Signal Strength: 1" type="single-choice-integer">
+            <option key="0"> - Please choose one - </option> 	<!-- 0 -->
+            <option key="1">0%</option> 						<!-- 1 -->
+            <option key="2">10%</option> 						<!-- 2 -->
+            <option key="3">20%</option> 						<!-- 3 -->
+            <option key="4">30%</option> 						<!-- 4 -->
+            <option key="5">40%</option> 						<!-- 5 -->
+            <option key="6">50%</option> 						<!-- 6 -->
+            <option key="7">60%</option> 						<!-- 7 -->
+            <option key="8">70%</option> 						<!-- 8 -->
+            <option key="9">80%</option> 						<!-- 9 -->
+            <option key="10">90%</option> 						<!-- 10 -->
+            <option key="11">100%</option> 						<!-- 11 -->
+        </field>
+        <field name="signal_time_2" label="Signal Time: 2" type="datetime"/>
+        <field name="signal_strength_2" label="Signal Strength: 2" type="single-choice-integer">
+            <option key="0"> - Please choose one - </option>
+            <option key="1">0%</option>
+            <option key="2">10%</option>
+            <option key="3">20%</option>
+            <option key="4">30%</option>
+            <option key="5">40%</option>
+            <option key="6">50%</option>
+            <option key="7">60%</option>
+            <option key="8">70%</option>
+            <option key="9">80%</option>
+            <option key="10">90%</option>
+            <option key="11">100%</option>
+        </field>
+        <field name="signal_time_3" label="Signal Time: 3" type="datetime"/>
+        <field name="signal_strength_3" label="Signal Strength: 3" type="single-choice-integer">
+            <option key="0"> - Please choose one - </option>
+            <option key="1">0%</option>
+            <option key="2">10%</option>
+            <option key="3">20%</option>
+            <option key="4">30%</option>
+            <option key="5">40%</option>
+            <option key="6">50%</option>
+            <option key="7">60%</option>
+            <option key="8">70%</option>
+            <option key="9">80%</option>
+            <option key="10">90%</option>
+            <option key="11">100%</option>
+        </field>
+        <field name="signal_time_4" label="Signal Time: 4" type="datetime"/>
+        <field name="signal_strength_4" label="Signal Strength: 4" type="single-choice-integer">
+            <option key="0"> - Please choose one - </option>
+            <option key="1">0%</option>
+            <option key="2">10%</option>
+            <option key="3">20%</option>
+            <option key="4">30%</option>
+            <option key="5">40%</option>
+            <option key="6">50%</option>
+            <option key="7">60%</option>
+            <option key="8">70%</option>
+            <option key="9">80%</option>
+            <option key="10">90%</option>
+            <option key="11">100%</option>
+        </field>
+        
+        <!-- Installation -->
+        <field name="installation_type" label="Installation Type" type="single-choice-integer">
+            <option key="0">Stand-alone</option> 						<!-- 0 -->
+            <option key="1">Cubicle</option> 							<!-- 1 -->
+            <option key="2">Through the Wall</option> 					<!-- 2 -->
+        </field>
+        
+        <!-- Signage -->
+        <field name="single_sided_light_box" label="Single-Sided Light Box" type="single-choice-integer">
+            <option key="0">No</option>
+            <option key="1">Yes</option>
+        </field>
+        <field name="double_sided_light_box" label="Cantilever Double-Sided Light Box" type="single-choice-integer">
+            <option key="0">No</option>
+            <option key="1">Yes</option>
+        </field>
+        <field name="indoor_hanging_sign" label="Indoor Hanging Sign" type="single-choice-integer">
+            <option key="0">No</option>
+            <option key="1">Yes</option>
+        </field>
+        <field name="a_frame_stand" label="A-Frame Stand" type="single-choice-integer">
+            <option key="0">No</option>
+            <option key="1">Yes</option>
+        </field>
+        <field name="window_decals" label="Window Decals" type="single-choice-integer">
+            <option key="0">None</option>
+            <option key="1">x 1</option>
+            <option key="2">x 2</option>
+        </field>
+        <field name="outdoor_board" label="Outdoor Board" type="single-choice-integer">
+            <option key="0">None</option>
+            <option key="1">Light box</option>
+            <option key="2">Cantilever light box</option>
+            <option key="3">Large Chromodeck</option>
+        </field>
+        <field name="other_signage" label="Other Signage" type="text"/>
+        <field name="signage_deviations" label="Signage Deviations" type="text"/>
+        
+        <!-- Signoff -->
+        <field name="installation_checklist" label="Installation Checklist Completed" type="single-choice-integer">
+            <option key="0">No</option>
+            <option key="1">Yes</option>
+        </field>
+        <field name="service_checklist" label="Service Checklist Completed" type="single-choice-integer">
+            <option key="0">No</option>
+            <option key="1">Yes</option>
+        </field>
+        <field name="customer_confirmation" label="Customer Confirmation" type="multiple-choice-integer">
+            <option key="0">Yes</option>
+        </field>
+        
+        <!-- ATM Check List-->
+        <field name="signoff_checkList" label="Sign off Check List" type="multiple-choice-integer">
+            <option key="0">Sassa Sticker is on store window</option>
+            <option key="1">Topper Light is working</option>
+            <option key="2">TTW perspex matches signage</option>
+            <option key="3">Illuminated signage is working</option>
+            <option key="4">SASSA board installed above ATM</option>
+            <option key="5">Check new SASwitch sticker</option>
+            <option key="6">Any obstruction near ATM</option>
+        </field>
+        <!-- End of ATM Check List-->
+        <field name="merchant_name" label="Merchant Name" type="text:name"/>
+        <field name="merchant_signature" label="Merchant Signature" type="signature"/>
+        <field name="technician_signature" label="Technician Signature" type="signature"/>
+        
+        <!-- Feedback -->
+        <field name="feedback" label="Feedback" type="single-choice-integer">
+            <option key="0">Excellent</option>
+            <option key="1">Above average</option>
+            <option key="2">Average</option>
+            <option key="3">Below average</option>
+            <option key="4">Poor</option>
+        </field>
+        
+        <!-- Sort Attributes -->
+        <field name="sort_year" label="Year" type="integer"/>
+        <field name="sort_month" label="Month" type="integer"/>
+        <field name="sort_day" label="Day" type="integer"/>
+        
+        <!-- Relationships -->
+        <belongs-to model="user"/>
+      <!--  <belongs_to type="check_list" /> -->
+        <has-many name="parts" model="part"/>
+        <has-many name="consumables" model="consumable"/>
+        <has-many name="photos" model="photo"/>
+        <!-- 	Phase 2	-->
+		<has-many name="signages" model="signage"/>     
+        <has-many name="signals" model="signal"/>
+        <!-- 	Phase 2	-->
+        <display>{number} {site} {job_type} {date}</display>
+    </model>
+    
+    <model name="part" label="Part">
+        <field name="name" label="Name" type="text"/>
+        <field name="serial_old" label="Serial: Old" type="text"/>
+        <field name="serial_new" label="Serial: New" type="text"/>
+		
+        <belongs-to model="job"/>
+        <display>{name} - {serial_old} for {serial_new}</display>
+    </model>
+    
+    <model name="consumable" label="Consumable">
+        <field name="name" label="Description" type="text"/>
+        <field name="qty" label="Qty" type="number" minValue="0"/>
+        
+        <belongs-to model="job"/>
+
+        <display>{name} {qty}</display>
+    </model>
+    
+    <model name="photo" label="Photo">
+        <field name="captured" label="Captured" type="single-choice-integer">
+            <option key="0">✘</option>
+            <option key="1">✔</option>
+            <!--option>✼</option><pending photos-->
+        </field>
+        <field name="name" label="Name" type="text"/>
+        <field name="photo" label="Photo" type="photo"/>
+		
+        <belongs-to model="job"/>
+        
+        <display>{captured} {name}</display>
+    </model>
+    
+    <model name="consumable_catalogue" label="Consumable Catalogue">
+        <field name="consumableID" label="ConsumableID" type="text"/>
+        <field name="name" label="Name" type="text"/>
+        <display>Consumable {name}</display>
+    </model>
+
+     <model name="stock_item_catalogue" label="Serialized Stock Item Catalogue">
+		 <field name="itemID" label="ItemID" type="text"/>
+         <field name="name" label="Name" type="text"/>
+        <display>Serialized Stock Item {name}</display>
+    </model>
+    <!-- 	Version 2	-->
+    <model name="signage" label="Signage">
+        <field name="event_number" label="Event Number" type="text"/>
+        <field name="captured_on" label="Captured On" type="date"/>
+        <field name="stock_code" label="Code" type="text"/>
+        <field name="description" label="Description" type="text"/>
+		<field name="photo" label="Photo" type="photo"/>        
+        <field name="captured" label="Captured" type="single-choice-integer">
+            <option key="0">✘</option>
+            <option key="1">✔</option>
+        </field>
+        <belongs-to model="job"/>
+        <display>{description}</display>
+    </model>
+    <model name="signage_option" label="Signage Option">
+        <field name="stock_code" label="Code" type="integer"/>
+        <field name="description" label="Description" type="text"/>
+        <field name="archive" label="Archive" type="single-choice-integer">
+        	<option key="0">No</option>
+            <option key="1">Yes</option>
+        </field>
+        <belongs-to model="user"/>
+        <display>{description}</display>
+    </model>
+    
+    <model name="signal" label="Signal">
+        <field name="event_number" label="Event Number" type="text"/>
+        <field name="signal_date" label="Time Captured" type="datetime"/>
+        <field name="signal_strength" label="Signal Strength" type="single-choice-integer">
+            <option key="0"> - Please choose one - </option>
+            <option key="1">0%</option>
+            <option key="2">10%</option>
+            <option key="3">20%</option>
+            <option key="4">30%</option>
+            <option key="5">40%</option>
+            <option key="6">50%</option>
+            <option key="7">60%</option>
+            <option key="8">70%</option>
+            <option key="9">80%</option>
+            <option key="10">90%</option>
+            <option key="11">100%</option>
+        </field>
+		<belongs-to model="job"/>
+        <display>{signal_date}:{signal_strength}</display>
+    </model>
+    <!-- 	Version 2	-->
+    <!-- <object name="check_list" label="Check List">
+		 <attribute name="sassa_sticker" label="Sassa Window" type="string"/>
+         <attribute name="topper_light" label="Topper Light" type="string" />
+         <attribute name="branding_topper" label="Branding Topper" type="string"/>
+         <attribute name="illuminated_signage" label="Illuminated Signage" type="string" />
+         <attribute name="sassa_board" label="Sassa Board" type="string"/>
+         <attribute name="saswitch" label="SASwitch" type="string" />
+         <attribute name="obstructions" label="Obstructions" type="string"/>
+        
+         <has_many type="job" name="jobs" />
+         <belongs_to type="job" name="current_job" />
+         
+        <display format="{name}" />
+    </object> -->
+    
+    <!-- Add object types here: -->
+    <model name="notification" label="Notification">
+        <field name="message" label="Message" type="text"/>
+        <field name="received_at" label="Received At" type="datetime"/>
+        <belongs-to model="user"/>
+        <display>{message}</display>
+    
+    <notify-user message="{message}" received-field="received_at" recipient-field="user"/>
+</model>
+</data-model>

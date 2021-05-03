@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Job Photos">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+    
+
+    <!-- Variables go here: -->
+    <var name="photos" type="query:photo"/>
+    
+
+    <!-- Links go here: -->
+    <link name="proceed" path="job/complete_consumables"/>
+    <link name="photo" path="job/complete_photos/capture" ondismiss="refreshList"/>
+    
+
+    <!-- Components go here: -->
+    <heading>Required Photos</heading>
+    <object-list query="photos" label="Please select a photo to capture" empty-message="No photos required for this job">
+        <action on-press="takePhoto"/>
+    </object-list>    
+    <info/>
+    <menu>
+        <button label="Continue" icon="icons/continue.png" validate="false" on-press="goContinue"/>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+</view>

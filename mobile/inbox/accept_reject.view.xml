@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Accept / Reject">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+
+    <!-- Variables go here: -->
+    
+
+    <!-- Links go here: -->
+    <link name="home" path="main" type="dismiss"/>
+    <link name="dispatch" path="job/dispatch"/>
+
+    <!-- Components go here: -->
+    <heading>Accept or Reject New Job: {job.number}</heading>
+    <info-table>
+        <row label="Site: " value="{job.site}"/>
+        <row label="Number: " value="{job.number}"/>
+        <row label="Type: " value="{job.job_type}"/>
+        <row label="Status: " value="{job.status}"/>
+        <row label="Date: " value="{job.date}"/>
+        <row label="Address: " value="{job.atm_address}"/>
+        <row label="Problem: " value="{job.problem_description}"/>
+    </info-table>
+    <info/>
+    <menu>
+        <button label="Accept Job" subtext="Set as current and continue" icon="icons/accept.png" on-press="goAccept"/>
+        <!-- Reject Button Removed -->
+        <!--<button label="Reject Job" subtext="Remove it from your inbox" onpress="goReject" icon="icons/reject.png" />-->
+        <button label="Back" icon="icons/back.png" on-press="dismiss"/>
+    </menu>
+</view>

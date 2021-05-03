@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Signage">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+
+    <!-- Variables go here: -->
+    <var name="signage_options" type="query:signage_option"/>
+	<var name="selected_signage" type="signage_option"/>
+    <var name="photo" type="photo"/>
+    <!-- Links go here: -->
+    <!--link name="proceed" path="job/complete_signage/other">
+        <arg bind="job" />
+    </link-->
+    <!--link name="editSignage" path="editSignage" >
+    	<arg bind="signage_option" />
+    </link-->
+    
+    <!--skip other signage view-->
+    <!--link name="complete_photos" path="job/complete_photos" --><!--old one-->
+    <link name="complete_photos" path="job/complete_photos">
+    	<arg bind="job"/>
+    </link>
+    <columns>
+        <column>
+			<object-dropdown label="Select A Signage" bind="selected_signage" required="true" empty-message="No items to display" query="signage_options"/>
+            <capture-photo label="Photo" bind="photo" required="false" source="any"/>
+            <menu>
+                <button label="Add Signage" icon="icons/signage.png" on-press="addSignage"/>
+            </menu>
+            
+        </column>
+        <column>
+			<object-list label="Order Signage List" required="false" empty-message="No signage to display" query="job.signages">
+            	<action on-press="editSignage"/>
+            </object-list>
+        </column>
+    </columns>
+		
+    <!-- Components go here: -->
+    <!--heading>Signage Installed</heading>
+    <selectbox label="Single-Sided Light Box" bind="job.single_sided_light_box" type="radio" required="true" />
+    <selectbox label="Cantilever Double-Sided Light Box" bind="job.double_sided_light_box" type="radio" required="true" />
+    <selectbox label="Indoor Hanging Sign" bind="job.indoor_hanging_sign" type="radio" required="true" />
+    <selectbox label="A-Frame Stand" bind="job.a_frame_stand" type="radio" required="true" />
+    <selectbox label="Window Decals" bind="job.window_decals" type="radio" required="true" />
+    <selectbox label="Outdoor Board" bind="job.outdoor_board" type="radio" required="true" />
+    <info></info-->
+    <menu>
+        <button label="Continue" icon="icons/continue.png" validate="false" on-press="proceed"/>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+
+</view>

@@ -1,0 +1,7 @@
+---
+testing: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+  url: https://run-testing.journeyapps.com
+staging: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+  url: https://run-staging.journeyapps.com
+production: !ruby/hash:ActiveSupport::HashWithIndifferentAccess
+  url: https://run.journeyapps.com

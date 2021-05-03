@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Continue Job">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+
+    <!-- Variables go here: -->
+    <var name="label" type="text"/>
+    <var name="subtext" type="text"/>
+
+    <!-- Links go here: -->
+    <link name="commence" path="job/commence" ondismiss="setLabels"/>
+    <link name="complete" path="job/complete_details" ondismiss="setLabels"/>
+    <link name="editDispatch" path="job/dispatch">
+    	<arg bind="job"/>
+    </link>
+    
+
+    <!-- Components go here: -->
+    <heading>Job {job.number} - {job.job_type} : Overview</heading>
+    <info-table>
+        <row label="Site: " value="{job.site}"/>
+        <row label="Number: " value="{job.number}"/>
+        <row label="Type: " value="{job.job_type}"/>
+        <row label="Status: " value="{job.status}"/>
+        <row label="Date: " value="{job.date}"/>
+        <row label="Address: " value="{job.atm_address}"/>
+        <row label="Problem: " value="{job.problem_description}"/>
+    </info-table>
+    <info/>
+    <menu>
+        <button label="{label}" subtext="{subtext}" icon="icons/continue.png" on-press="goContinue"/>
+        <button label="Edit Odo Meter" subtext="Leaving Dispatch" icon="icons/commence.png" on-press="editDispatch"/>
+        <button label="Home" icon="icons/home.png" on-press="dismiss"/>
+    </menu>
+
+</view>

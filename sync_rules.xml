@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sync>
+  <user type="user">
+  	<relationship has_many="jobs" condition="archived != 1" >
+  		<relationship has_many="parts" />
+  		<relationship has_many="consumables" />
+  		<relationship has_many="photos" />
+  		<relationship has_many="signages" />
+  		<relationship has_many="signals" />
+  	</relationship>
+    <relationship has_many="notifications" />
+
+  	<object type="consumable_catalogue" />
+  	<object type="stock_item_catalogue" />
+  	<object type="signage_option" />
+  </user>
+</sync>

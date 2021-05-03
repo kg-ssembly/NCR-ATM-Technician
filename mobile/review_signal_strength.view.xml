@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Review Signal Strength">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+
+    <!-- Variables go here: -->
+    <var name="signal_time_1" type="job"/>
+    <var name="signal_time_2" type="job"/>
+    <var name="signal_time_3" type="job"/>
+    <var name="signal_strength_1" type="job"/>
+    <var name="signal_strength_2" type="job"/>
+    <var name="signal_strength_3" type="job"/>
+
+    <!-- Links go here: -->
+    <link name="signage" path="job/complete_signage"/>
+	<!--link name="photos" path="job/complete_photos" /--><!--old one-->
+	<!--link name="photos" path="job/complete_consumables" -->
+       <link name="photos" path="job/complete_signage">
+    	<arg bind="job"/>
+    </link>
+    <!-- Components go here: -->
+    <!--heading>Reading 1</heading>
+    
+    <table>
+    <info label="Time 1" value="{?job.signal_time_1}"/>               
+    <info label="Strength 1" value="{?job.signal_strength_1}"/>
+    </table>
+    
+    
+    <heading>Reading 2</heading>
+    
+    <table>
+    <info label="Time 2" value="{?job.signal_time_2}"/>               
+    <info label="Strength 2" value="{?job.signal_strength_2}"/>
+    </table>
+    
+    <heading>Reading 3</heading>
+    
+    <table>
+    <info label="Time 3" value="{?job.signal_time_3}"/>               
+    <info label="Strength 3" value="{?job.signal_strength_3}"/>
+    </table>
+    <info></info-->
+    <object-list label="Signal Strength" required="false" empty-message="No items to display" query="job.signals"/>
+    <menu>
+        <button label="Continue" subtext="Signal strength reading" icon="icons/continue.png" validate="true" on-press="goContinue"/>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+
+</view>

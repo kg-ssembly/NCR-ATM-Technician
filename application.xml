@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<application>
+    <name>sparkatm-spark-atm-technician-app-v4</name>
+    <label>Spark ATM Technician App V4</label>
+    <description/>
+    <version>0.0.1</version>
+    <api>4.0</api>
+    <mobile_user>user</mobile_user>
+</application>

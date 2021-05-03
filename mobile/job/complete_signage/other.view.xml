@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Signage">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+
+    <!-- Variables go here: -->
+    
+
+    <!-- Links go here: -->
+    <!--link name="photos" path="job/complete_photos" /-->
+    
+
+    <!-- Components go here: -->
+    <heading>Signage Installed</heading>
+    <text-input label="Other Signage Installed" bind="job.other_signage" required="false"/>
+    <text-input label="List any deviation from the original signage requirments" bind="job.signage_deviations" required="false"/>
+    <info/>
+    <menu>
+        <button label="Continue" subtext="Save signage details and continue" icon="icons/continue.png" validate="true" on-press="goContinue"/>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+</view>

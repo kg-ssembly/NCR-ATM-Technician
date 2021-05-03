@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="My Inbox">
+    <!-- Parameters go here: -->
+    
+
+    <!-- Variables go here: -->
+    <var name="jobs" type="query:job"/>
+    
+
+    <!-- Links go here: -->
+    <link name="jobOverview" path="inbox/job_overview" ondismiss="refreshList"/>
+    <link name="acceptReject" path="inbox/accept_reject" ondismiss="refreshList"/>
+    
+
+    <!-- Components go here: -->
+    <heading>Incomplete Jobs</heading>
+    <object-list label="Select a Job from the list" empty-message="You have no incomplete Jobs at the moment" query="jobs">
+        <action on-press="goJob"/>
+    </object-list>
+    <info/>
+    <menu>
+        <button label="Back" icon="icons/back.png" on-press="dismiss"/>
+    </menu>
+</view>

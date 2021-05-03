@@ -1,0 +1,11 @@
+{
+  "v4_color_overrides": {
+  },
+  "xml_js_functions_enabled": true,
+  "flags": [
+    "use_rvm_update"
+  ],
+  "auth_scope_id": "57595b896163631b6b00002b",
+  "v4_migration_date": "2021-02-02T12:08:01.912+02:00",
+  "runtime_version": "4.77.1"
+}

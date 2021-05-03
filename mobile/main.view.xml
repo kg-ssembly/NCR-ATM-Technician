@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Spark ATM Technician App V4">
+    <!-- Parameters go here: -->
+    
+
+    <!-- Variables go here: -->
+    <var name="current_job" type="job"/>
+    <var name="consume" type="query:consumable_catalogue"/>
+
+    <var name="txtPhoto" type="photo"/>
+    <!-- Links go here: -->
+    <link name="inbox" path="inbox" ondismiss="redirectToContinue"/>
+    <link name="outbox" path="outbox"/>
+    <link name="jobContinue" path="job/continue"/>
+    
+
+    <!-- Components go here: -->
+    
+    
+    <info>Version: 1.3</info>
+    <html src="html/logo.html"/>
+    <columns>
+        <column>            
+    		<heading>ATM Management</heading>
+            <menu>
+                <button label="Continue" subtext="Continue current job" icon="icons/continue.png" on-press="goContinue"/>
+                <button label="Inbox" subtext="View pending jobs" icon="icons/inbox.png" on-press="goInbox"/>
+                <button label="Outbox" subtext="View completed jobs" icon="icons/outbox.png" on-press="goOutbox"/>
+                <button label="Generate New Job" subtext="For Testing and Demos" icon="icons/demo.png" on-press="newJob"/>
+            </menu>
+        </column>
+        <column>
+    		<heading>Current Job</heading>
+            <info-table>
+    			<row label="SASID: " value="{current_job.atm_id}"/>
+    			<row label="Contact Person: " value="{current_job.merchant_name}"/>
+                <row label="Site: " value="{current_job.site}"/>
+                <row label="Number: " value="{current_job.number}"/>
+                <row label="Type: " value="{current_job.job_type}"/>
+                <row label="Status: " value="{current_job.status}"/>
+                <row label="Date: " value="{current_job.date}"/>
+                <row label="Address: " value="{current_job.atm_address}"/>
+                <row label="Problem: " value="{current_job.problem_description}"/>
+            </info-table>
+        </column>
+        <column>
+    		<heading>Contact Information</heading>
+                <info-table>
+                    <row label="Email" value="info@groveis.com"/>
+                    <row label="Phone:" value="+27(0) 71 5138 219"/>
+                    <row label="Fax: " value="+27(0) 21 460 3799"/>
+                </info-table>
+        </column>
+    </columns>
+</view>

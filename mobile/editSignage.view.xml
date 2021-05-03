@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Edit Signage">
+    <!-- Parameters go here: -->
+    <param name="signage" type="signage"/>
+
+    <!-- Variables go here: -->
+    
+
+    <!-- Links go here: -->
+    
+
+    <!-- Components go here: -->
+    <columns>
+        <column>
+			<info-table>
+                <row label="Job" value="{signage.job}"/>
+                <row label="Stock Code" value="{signage.stock_code}"/>
+                <row label="Description" value="{signage.description}"/>
+            </info-table>
+            <menu>
+                <button label="Update" on-press="updateSignage"/>
+                <button label="back" on-press="dismiss"/>
+            </menu>
+        </column>
+        <column>
+            <capture-photo label="Photo" bind="signage.photo" required="false"/>
+        </column>
+    </columns>
+	
+</view>

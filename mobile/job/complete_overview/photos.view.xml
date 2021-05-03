@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Job Photos">
+    <!-- Parameters go here: -->
+    <param name="job" type="job"/>
+    
+    
+    <!-- Variables go here: -->
+    <var name="photos" type="query:photo"/>
+    <var name="photo" type="photo"/>
+    
+    
+    <!-- Links go here: -->
+    
+    
+    <!-- Components go here: -->
+    <columns>
+        <column>
+            <object-list label="Select a photo to view" empty-message="No photos for this Job" query="photos">
+                <action on-press="selectPhoto"/>
+            </object-list>
+        </column>
+        <column>
+            <info>{photo.name}</info>
+    		<display-photo bind="photo.photo"/>
+        </column>
+    </columns>
+    <menu>
+        <button label="Back" icon="icons/back.png" validate="false" on-press="dismiss"/>
+    </menu>
+</view>

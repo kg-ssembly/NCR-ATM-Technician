@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view title="Consumable Details">
+    <!-- Parameters go here: -->
+    <param name="consumable" type="consumable"/>
+
+    <!-- Variables go here: -->
+    <var name="consumables" type="query:consumable_catalogue"/>
+    <var name="selected_item" type="consumable_catalogue"/>
+
+    <!-- Links go here: -->
+    
+
+    <!-- Components go here: -->
+    <heading>Consumable Details: {consumable.name}</heading>
+    <object-dropdown bind="selected_item" label="Consumables" required="true" query="consumables"/>
+    <!--<textinput label="Description" bind="consumable.name" required="true" />-->
+    <text-input label="Quantity" bind="consumable.qty" required="true"/>
+    <menu>
+        <button label="Save Consumable" subtext="Save consumable details" icon="icons/save.png" validate="true" on-press="saveConsumable"/>
+        <button label="Delete Consumable" subtext="Remove consumable from job" icon="icons/delete.png" validate="false" on-press="deleteConsumable"/>
+    </menu>
+</view>
