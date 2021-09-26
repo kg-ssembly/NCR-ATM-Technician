@@ -254,7 +254,7 @@
       <!--  <belongs_to type="check_list" /> -->
         <has-many name="parts" model="part"/>
         <has-many name="consumables" model="consumable"/>
-        <has-many name="photos" model="photo"/>
+        <has-many name="pictures" model="picture"/>
         <!-- 	Phase 2	-->
 		<has-many name="signages" model="signage"/>     
         <has-many name="signals" model="signal"/>
@@ -280,7 +280,7 @@
         <display>{name} {qty}</display>
     </model>
     
-    <model name="photo" label="Photo">
+    <model name="picture" label="Picture">
         <field name="captured" label="Captured" type="single-choice-integer">
             <option key="0">✘</option>
             <option key="1">✔</option>

@@ -4,7 +4,7 @@
   	<relationship has_many="jobs" condition="archived != 1" >
   		<relationship has_many="parts" />
   		<relationship has_many="consumables" />
-  		<relationship has_many="photos" />
+  		<relationship has_many="pictures" />
   		<relationship has_many="signages" />
   		<relationship has_many="signals" />
   	</relationship>
