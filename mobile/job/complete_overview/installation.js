@@ -2,9 +2,7 @@
 // This function is called each time the view is loaded
 function init() {
     // initialize any data here that should be available when the view is shown
-    view.consumables = view.job.consumables.orderBy("name");
-    dialog();
-  
+    view.consumables = view.job.consumables.orderBy("name");  
 }
 
 function goContinue() {
