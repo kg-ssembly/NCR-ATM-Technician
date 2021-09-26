@@ -10,7 +10,7 @@ function takePhoto(photo) {
 }
 
 function refreshList() {
-    dialog(view.job.photos);
+    dialog(view.job.photos.orderBy("captured", "name"));
     view.photos = view.job.photos.orderBy("captured", "name");
 }
 
