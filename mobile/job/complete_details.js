@@ -46,9 +46,9 @@ function assignPhotos(types) {
         photos = INSTALLPHOTOS;
         for (i = 0; i < photos.length; i++) {
             name = photos[i];
-            var iPhoto = view.job.photos.where("name = ?", name).toArray()[0];
+            var iPhoto = view.job.pictures.where("name = ?", name).toArray()[0];
             if (!iPhoto) {
-                iPhoto = DB.photo.create();
+                iPhoto = DB.picture.create();
                 iPhoto.name = name;
                 iPhoto.captured = 0;
                 iPhoto.job(view.job);
@@ -60,9 +60,9 @@ function assignPhotos(types) {
         photos = SIGNAGEPHOTOS;
         for (i = 0; i < photos.length; i++) {
             name = photos[i];
-            var sPhoto = view.job.photos.where("name = ?", name).toArray()[0];
+            var sPhoto = view.job.pictures.where("name = ?", name).toArray()[0];
             if (!sPhoto) {
-                sPhoto = DB.photo.create();
+                sPhoto = DB.picture.create();
                 sPhoto.name = name;
                 sPhoto.captured = 0;
                 sPhoto.job(view.job);
