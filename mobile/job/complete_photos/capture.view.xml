@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<view title="{photo.name}">
+<view title="{picture.name}">
     <!-- Parameters go here: -->
-    <param name="photo" type="photo"/>
+    <param name="picture" type="picture"/>
 
     <!-- Variables go here: -->
     
@@ -10,7 +10,7 @@
     
 
     <!-- Components go here: -->
-    <capture-photo bind="photo.photo" required="true" source="any"/>
+    <capture-photo bind="picture.photo" required="true" source="any"/>
     
     <info/>
     <menu>

@@ -3,15 +3,15 @@
 function init() {
     // initialize any data here that should be available when the view is shown
     
-    view.photos = view.job.photos.orderBy("name");
-    if (view.photos.toString() && view.photos.count() > 0) {
-        view.photo = view.photos.toArray()[0];
+    view.pictures = view.job.pictures.orderBy("name");
+    if (view.pictures.toString() && view.pictures.count() > 0) {
+        view.picture = view.pictures.toArray()[0];
     } else {
-        view.photo = DB.photo.create();
+        view.picture = DB.picture.create();
     }
   
 }
 
-function selectPhoto(photo) {
-    view.photo = photo;
+function selectPhoto(picture) {
+    view.picture = picture;
 }

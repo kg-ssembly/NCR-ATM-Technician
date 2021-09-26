@@ -6,9 +6,9 @@ function init() {
 }
 
 function goContinue() {
-    if (!view.photo.photo) {
+    if (!view.picture.photo) {
         return dialog("Validation Error", "You need to take a photo");
     }
-    view.photo.captured = 1;
+    view.picture.captured = 1;
     return dismiss();
 }

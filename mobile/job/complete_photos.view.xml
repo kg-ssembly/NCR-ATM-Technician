@@ -5,7 +5,7 @@
     
 
     <!-- Variables go here: -->
-    <var name="photoList" type="query:picture"/>
+    <var name="pictures" type="query:picture"/>
     
 
     <!-- Links go here: -->
@@ -15,7 +15,7 @@
 
     <!-- Components go here: -->
     <heading>Required Photos</heading>
-    <object-list query="photoList" label="Please select a photo to capture" empty-message="No photos required for this job">
+    <object-list query="pictures" label="Please select a photo to capture" empty-message="No photos required for this job">
         <action on-press="takePhoto"/>
     </object-list>
     <info/>
