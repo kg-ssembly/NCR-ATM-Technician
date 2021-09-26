@@ -19,7 +19,6 @@ function goContinue() {
 }
 
 function goPhotos() {
-    dialog(view.job.pictures);
     if (view.job.pictures.count() == 0) {
         return dialog("Alert", "This job has no photos");
     } else {
