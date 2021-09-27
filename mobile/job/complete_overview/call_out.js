@@ -19,7 +19,7 @@ function goContinue() {
 }
 
 function goPhotos() {
-    if (view.job.photos.count() == 0) {
+    if (view.job.pictures.count() == 0) {
         return dialog("Alert", "This job has no photos");
     } else {
         return link.photos(view.job);
